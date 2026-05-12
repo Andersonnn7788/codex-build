@@ -1,0 +1,15 @@
+{
+  "name": "nextalent-employer-agent-room",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NexTalent employer-side agent room demo for structured hiring decisions.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@openai/agents": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {}
+}

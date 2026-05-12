@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexTalent Employer Agent Room</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">NexTalent Employer</p>
+          <h1>Agent Hiring Committee</h1>
+        </div>
+        <div class="status-pill">
+          <span class="pulse"></span>
+          Agents SDK workflow ready
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="pitch">
+          <p class="eyebrow">Founder hiring their first AI builder</p>
+          <h2>Turn messy proof-of-work into a hiring decision.</h2>
+          <p>
+            A founder pastes a noisy hiring thread, selects NexTalent builders, and an
+            agent committee extracts the role, matches evidence, challenges risk, and
+            produces the next hiring action.
+          </p>
+        </div>
+        <div class="decision-preview" aria-label="Demo decision preview">
+          <div class="preview-header">
+            <span>Expected business decision</span>
+            <strong>Interview first</strong>
+          </div>
+          <div class="candidate-winner">
+            <div class="avatar">AR</div>
+            <div>
+              <strong>Aisha Rahman</strong>
+              <span>SupportFlow Agent builder</span>
+            </div>
+          </div>
+          <p>
+            Kenji has more XP, but Aisha has the strongest proof for the founder's
+            urgent support automation workflow.
+          </p>
+        </div>
+      </section>
+
+      <section class="architecture">
+        <div class="section-title">
+          <span class="mini-icon">⌘</span>
+          <h3>OpenAI Agents SDK Architecture</h3>
+        </div>
+        <div class="architecture-grid">
+          <article class="arch-card arch-primary">
+            <span class="arch-label">Runtime</span>
+            <h4>Traceable multi-agent workflow</h4>
+            <p>
+              The browser button calls a local API route that runs a named
+              Agents SDK trace: role extraction, evidence matching, risk
+              challenge, decision synthesis, and outreach generation.
+            </p>
+            <div class="flow-line">
+              <span>Browser</span>
+              <span>API route</span>
+              <span>withTrace()</span>
+              <span>Agent runs</span>
+              <span>Decision JSON</span>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <span class="arch-label">Specialists</span>
+            <h4>Five bounded agents</h4>
+            <ul>
+              <li>Role Intelligence extracts the hidden hiring need.</li>
+              <li>Evidence Matching uses a candidate lookup tool.</li>
+              <li>Risk Challenge attacks weak evidence before approval.</li>
+              <li>Decision resolves the tradeoff into business action.</li>
+              <li>Outreach turns the decision into the next employer step.</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <span class="arch-label">Controls</span>
+            <h4>Structured, inspectable outputs</h4>
+            <ul>
+              <li>Zod schemas constrain every agent handoff payload.</li>
+              <li>The candidate lookup is a function tool, not prompt stuffing.</li>
+              <li>The final response is a typed hiring decision object.</li>
+              <li>The UI marks live SDK runs versus deterministic fallback.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="architecture-diagram" aria-label="Agents SDK technical flow diagram">
+          <div class="diagram-row">
+            <div class="diagram-node user-node">
+              <span>01</span>
+              <strong>Employer Browser</strong>
+              <p>Founder clicks Run Agent Hiring Committee.</p>
+            </div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node api-node">
+              <span>02</span>
+              <strong>POST /api/hiring-committee</strong>
+              <p>Local Node route receives selected builder IDs.</p>
+            </div>
+            <div class="diagram-arrow">→</div>
+            <div class="diagram-node trace-node">
+              <span>03</span>
+              <strong>withTrace()</strong>
+              <p>Creates a named Agents SDK trace for the workflow.</p>
+            </div>
+          </div>
+
+          <div class="agent-lane">
+            <div class="lane-title">Agent Orchestration Layer</div>
+            <div class="agent-chain">
+              <div class="diagram-node agent-node">
+                <strong>Role Intelligence Agent</strong>
+                <p>Zod output: role brief, constraints, false signals.</p>
+              </div>
+              <div class="diagram-arrow small">→</div>
+              <div class="diagram-node agent-node">
+                <strong>Evidence Matching Agent</strong>
+                <p>Uses function tool to retrieve NexTalent profiles.</p>
+              </div>
+              <div class="diagram-arrow small">→</div>
+              <div class="diagram-node risk-node">
+                <strong>Risk Challenge Agent</strong>
+                <p>Challenges missing proof before recommendation.</p>
+              </div>
+              <div class="diagram-arrow small">→</div>
+              <div class="diagram-node agent-node">
+                <strong>Decision Agent</strong>
+                <p>Returns typed hiring decision JSON.</p>
+              </div>
+              <div class="diagram-arrow small">→</div>
+              <div class="diagram-node agent-node">
+                <strong>Outreach Agent</strong>
+                <p>Generates employer-ready next action.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-row lower">
+            <div class="diagram-node tool-node">
+              <span>Tool</span>
+              <strong>lookup_nextalent_candidates</strong>
+              <p>Function tool separates candidate retrieval from model reasoning.</p>
+            </div>
+            <div class="diagram-node schema-node">
+              <span>Schema</span>
+              <strong>Zod structured outputs</strong>
+              <p>Every stage returns renderable, validated business objects.</p>
+            </div>
+            <div class="diagram-node fallback-node">
+              <span>Reliability</span>
+              <strong>Fallback payload</strong>
+              <p>Demo still runs if API key or SDK call fails, clearly marked in UI.</p>
+            </div>
+            <div class="diagram-node result-node">
+              <span>Output</span>
+              <strong>Hiring Decision UI</strong>
+              <p>Evidence, risk, interview plan, approval summary, outreach.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel context-panel">
+          <div class="section-title">
+            <span class="mini-icon">☰</span>
+            <h3>Founder Context</h3>
+          </div>
+          <div class="thread-card">
+            <div class="thread-message founder">
+              <strong>Founder</strong>
+              <p>
+                We need our first AI builder fast. Customer support tickets are piling
+                up. I think we need RAG over Notion and Slack, maybe an agent that can
+                draft replies.
+              </p>
+            </div>
+            <div class="thread-message cto">
+              <strong>CTO</strong>
+              <p>
+                Budget is tight. I do not care about degrees. I need someone who can
+                ship a working demo in two weeks. Backend integration matters more than
+                flashy demos.
+              </p>
+            </div>
+          </div>
+          <div class="business-objective">
+            <span>Decision objective</span>
+            <p>Who should we interview first, what risk are we accepting, and what should we ask?</p>
+          </div>
+        </aside>
+
+        <section class="panel candidates-panel">
+          <div class="section-title">
+            <span class="mini-icon">◇</span>
+            <h3>NexTalent Builders</h3>
+          </div>
+          <div id="candidateGrid" class="candidate-grid"></div>
+        </section>
+
+        <section class="panel agent-panel">
+          <div class="section-title action-title">
+            <div class="title-group">
+              <span class="mini-icon">⟲</span>
+              <h3>Agent Room</h3>
+            </div>
+            <button id="runWorkflow" class="primary-button compact-button">
+              <span class="button-icon">▶</span>
+              Run Agent Hiring Committee
+            </button>
+          </div>
+          <div id="agentTimeline" class="agent-timeline">
+            <div class="empty-state">
+              <span>Waiting for founder approval</span>
+              <p>Click the committee button to watch each agent hand off a structured result.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="decisionOutput" class="final-decision hidden" aria-live="polite"></section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
